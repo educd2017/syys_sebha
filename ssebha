@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام توزيعات السبح المصرية - تصميمات مخصصة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #1a5fb4;
+            --primary-dark: #1a5fb4;
+            --primary-light: #62a0ea;
+            --secondary: #e6b325;
+            --secondary-light: #f6d365;
+            --success: #2ec27e;
+            --danger: #c01c28;
+            --warning: #f5c211;
+            --dark: #241f31;
+            --light: #f6f5f4;
+            --gray: #9a9996;
+            --gray-light: #deddda;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+            padding-bottom: 30px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .about-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .about-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Steps */
+        .steps-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            left: 20px;
+            height: 3px;
+            background-color: var(--gray-light);
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--gray-light);
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .step.active .step-icon {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .step.completed .step-icon {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .step-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .step.active .step-title {
+            color: var(--primary);
+        }
+
+        /* Step Content */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title-large {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Occasion Selection */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--gray-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 140px;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background-color: rgba(26, 95, 180, 0.05);
+        }
+
+        .option-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Design Selection - Updated for better mobile view */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        /* Desktop view for designs - horizontal scroll */
+        @media (min-width: 769px) {
+            .designs-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 15px;
+                gap: 20px;
+                margin-bottom: 25px;
+            }
+            
+            .design-card {
+                flex: 0 0 auto;
+                width: 300px;
+                height: 400px;
+            }
+        }
+
+        .design-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid var(--gray-light);
+            height: 400px;
+            position: relative;
+        }
+
+        .design-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .design-card.selected {
+            border-color: var(--primary);
+            border-width: 3px;
+        }
+
+        .design-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .design-name {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .custom-design {
+            background-color: var(--light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            border: 2px dashed var(--gray-light);
+        }
+
+        .custom-design-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+
+        /* Country Selector */
+        .country-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background-color: rgba(26, 95, 180, 0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .country-flag {
+            font-size: 24px;
+        }
+
+        .country-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Quantity Selector */
+        .quantity-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .quantity-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quantity-label {
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .quantity-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 150px;
+        }
+
+        .quantity-btn {
+            background-color: var(--light);
+            border: none;
+            width: 40px;
+            height: 45px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--gray-light);
+        }
+
+        .quantity-value {
+            width: 70px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--gray-light);
+            border-right: 1px solid var(--gray-light);
+            border-radius: 0;
+            padding: 0;
+        }
+
+        .price-display {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: rgba(26, 95, 180, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* Summary */
+        .summary-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--gray-light);
+        }
+
+        .summary-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .summary-field {
+            margin-bottom: 8px;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* Navigation Buttons */
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .step-btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .step-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-prev {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            background-color: var(--gray-light);
+        }
+
+        .btn-next {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-confirm {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-confirm:hover:not(:disabled) {
+            background-color: #26a269;
+        }
+
+        /* Error Messages */
+        .error-message {
+            background-color: rgba(192, 28, 40, 0.1);
+            color: var(--danger);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        /* Success Animation */
+        .success-container {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .success-container.active {
+            display: block;
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--success);
+            margin: 0 auto 25px;
+            position: relative;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            width: 20px;
+            height: 40px;
+            border: solid white;
+            border-width: 0 5px 5px 0;
+            transform: rotate(45deg);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-title {
+            font-size: 28px;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            display: none;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+ align-items: center;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Integration Info */
+        .integration-info {
+            background-color: rgba(46, 194, 126, 0.1);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(46, 194, 126, 0.3);
+        }
+
+        .integration-title {
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Design Categories */
+        .design-category-title {
+            font-size: 20px;
+            color: var(--primary);
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsive - Enhanced for mobile */
+        @media (max-width: 768px) {
+            .logo-image {
+                width: 200px;
+                height: 70px;
+            }
+            
+            .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .designs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .design-card {
+                height: 400px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-data {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-title {
+                font-size: 11px;
+            }
+            
+            .step-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .step-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .quantity-selector {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .quantity-input {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-image {
+                width: 150px;
+                height: 50px;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .designs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .design-card {
+                height: 400px;
+            }
+            
+            .step-title-large {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .designs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .design-card {
+                height: 300px;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-light);
+            color: var(--gray);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-image">
+                    <!-- ضع رابط الشعار الخاص بك هنا -->
+                    <img src="https://f.top4top.io/p_3682vmv9m1.png" alt="شعار توزيعات السبح المصرية">
+                </div>
+            </div>
+            <button class="about-btn" id="aboutBtn">
+                <i class="fas fa-info-circle"></i> من نحن
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Country Selector -->
+        <div class="country-selector">
+            <div class="country-flag">🇪🇬</div>
+            <div class="country-name">مصر</div>
+            <div style="margin-right: auto;">العملة: جنيه مصري (ج.م)</div>
+        </div>
+
+        <!-- Steps Progress -->
+        <div class="steps-container">
+            <div class="steps">
+                <div class="step active" data-step="1">
+                    <div class="step-icon">1</div>
+                    <div class="step-title">اختيار المناسبة</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-icon">2</div>
+                    <div class="step-title">اختيار التصميم</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-icon">3</div>
+                    <div class="step-title">ملئ البيانات</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-icon">4</div>
+                    <div class="step-title">مراجعة البيانات</div>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText">يجب ملء جميع الحقول المطلوبة</span>
+            </div>
+
+            <!-- Step 1: Occasion Selection -->
+            <div class="step-content active" id="step1">
+                <h2 class="step-title-large">
+                    <i class="fas fa-calendar-alt"></i> اختيار المناسبة
+                </h2>
+                
+                <div class="options-grid" id="occasionOptions">
+                    <!-- Occasion options will be populated by JavaScript -->
+                </div>
+                
+                <!-- Quantity Selector -->
+                <div class="quantity-section">
+                    <h3 class="quantity-title">
+                        <i class="fas fa-box-open"></i> كمية التوزيعات
+                    </h3>
+                    <div class="quantity-selector">
+                        <div class="quantity-label">اختر الكمية المطلوبة (الحد الأدنى: 12 قطعة):</div>
+                        <div class="quantity-input">
+                            <button class="quantity-btn" id="decreaseQuantity">-</button>
+                            <input type="text" class="quantity-value" id="quantityValue" value="12" readonly>
+                            <button class="quantity-btn" id="increaseQuantity">+</button>
+                        </div>
+                        <div class="quantity-info">(الزيادة بمضاعفات 12 قطعة)</div>
+                    </div>
+                    <div class="price-display" id="priceDisplay">
+                        السعر الإجمالي: <span id="totalPrice">180</span> ج.م
+                        <div style="font-size: 14px; margin-top: 5px;">سعر القطعة الواحدة: 15 ج.م</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Design Selection -->
+            <div class="step-content" id="step2">
+                <h2 class="step-title-large">
+                    <i class="fas fa-palette"></i> اختيار التصميم
+                </h2>
+                
+                <div id="designsContainer">
+                    <!-- Designs will be loaded based on selected occasion -->
+                </div>
+                
+                <div class="custom-design">
+                    <div class="custom-design-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="option-title">تصميم مخصص</div>
+                    <p style="text-align: center; font-size: 14px; color: var(--gray); margin-top: 5px;">
+                        يمكنك رفع تصميم خاص بك مع إضافة ملاحظات
+                    </p>
+                    <div class="form-group" style="margin-top: 15px; width: 100%;">
+                        <label for="customDesignNotes">ملاحظات التصميم المخصص (اختياري)</label>
+                        <textarea id="customDesignNotes" rows="3" placeholder="أدخل أي ملاحظات خاصة بالتصميم المخصص..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Data Entry -->
+            <div class="step-content" id="step3">
+                <h2 class="step-title-large">
+                    <i class="fas fa-user-edit"></i> ملئ البيانات
+                </h2>
+                
+                <div id="dynamicForm">
+                    <!-- Dynamic form fields will be loaded here based on occasion -->
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp" class="required">رقم الواتساب (مصر)</label>
+                    <input type="tel" id="whatsapp" placeholder="مثال: 01012345678">
+                    <small style="color: var(--gray); display: block; margin-top: 5px;">يجب أن يبدأ بـ 01 ويحتوي على 11 رقماً</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية</label>
+                    <textarea id="notes" rows="3" placeholder="أي ملاحظات إضافية تريد إضافتها..."></textarea>
+                </div>
+            </div>
+
+            <!-- Step 4: Review -->
+            <div class="step-content" id="step4">
+                <h2 class="step-title-large">
+                    <i class="fas fa-clipboard-check"></i> مراجعة البيانات
+                </h2>
+                
+                <div id="summaryContent">
+                    <!-- Summary will be populated by JavaScript -->
+                </div>
+                
+                <!-- تم تعديل قسم معلومات التكامل -->
+                <div class="integration-info">
+                    <div class="integration-title">
+                        <i class="fas fa-info-circle"></i> معلومات الطلب
+                    </div>
+                    <p>بعد تأكيد الطلب، سيتم:</p>
+                    <ul style="padding-right: 20px; margin-top: 10px;">
+                        <li>حفظ بيانات الطلب محلياً في النظام</li>
+                        <li>إمكانية مراجعة الطلب في أي وقت</li>
+                        <li>الاتصال بك لتأكيد التفاصيل النهائية</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Success Step -->
+            <div class="success-container" id="successStep">
+                <div class="checkmark"></div>
+                <h2 class="success-title">تم استقبال طلبكم بنجاح</h2>
+                <p class="success-message">
+                    شكراً لثقتكم بنا! تم استقبال طلبكم بنجاح وسيتم التواصل معكم قريباً لتأكيد التفاصيل.
+                </p>
+                <div class="integration-info" style="margin-top: 20px; margin-bottom: 20px;">
+                    <div class="integration-title">
+                        <i class="fas fa-check-circle"></i> تم حفظ الطلب
+                    </div>
+                    <p>✓ تم حفظ بيانات الطلب بنجاح<br>
+                    ✓ رقم طلبكم: <strong id="orderNumber">ORD-<span id="orderId"></span></strong></p>
+                </div>
+                <button class="step-btn btn-next" id="newOrderBtn">
+                    <i class="fas fa-plus"></i> طلب جديد
+                </button>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="step-nav" id="stepNavigation">
+                <button class="step-btn btn-prev" id="prevBtn">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button class="step-btn btn-next" id="nextBtn">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- About Modal -->
+        <div class="modal-overlay" id="aboutModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title">من نحن</h3>
+                    <button class="modal-close" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>نحن متخصصون في تصميم وتوزيعات السبح المصرية لمختلف المناسبات الدينية والاجتماعية. نقدم تشكيلة متنوعة من التصميمات العصرية والراقية تناسب جميع الأذواق.</p>
+                    
+                    <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--primary);">خدماتنا:</h4>
+                    <ul style="padding-right: 20px; margin-bottom: 20px;">
+                        <li style="margin-bottom: 8px;">تصميمات مخصصة للسبح بأعلى جودة</li>
+                        <li style="margin-bottom: 8px;">توزيعات جاهزة للخطوبة والزواج</li>
+                        <li style="margin-bottom: 8px;">تصميمات للصلوات والمناسبات الدينية</li>
+                        <li style="margin-bottom: 8px;">توزيعات للوفاة والصدقة الجارية</li>
+                        <li style="margin-bottom: 8px;">خدمة التوصيل والتغليف الفاخر</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--primary);">نظام الطلبات:</h4>
+                    <ul style="padding-right: 20px;">
+                        <li style="margin-bottom: 8px;">نظام طلبات متكامل وسهل الاستخدام</li>
+                        <li style="margin-bottom: 8px;">اختيار من بين مجموعة متنوعة من المناسبات</li>
+                        <li style="margin-bottom: 8px;">تصميمات مخصصة تناسب كل مناسبة</li>
+                        <li style="margin-bottom: 8px;">مراجعة وتأكيد الطلب قبل الإرسال</li>
+                    </ul>
+                    
+                    <p>نسعى دائمًا لتقديم الأفضل لعملائنا الكرام مع الحفاظ على الجودة العالية والأسعار المناسبة.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <p>جميع الحقوق محفوظة &copy; <span id="currentYear"></span> | نظام توزيعات السبح المصرية</p>
+        <p style="margin-top: 5px; font-size: 12px;">نظام طلبات متكامل - تصميمات مخصصة للسبح</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين السنة الحالية في الفوتر
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // تعريف المناسبات
+            const occasions = [
+                { id: 1, name: 'خطوبه/كتب كتاب', icon: 'fas fa-heart', fields: ['اسم العريس', 'اسم العروس', 'تاريخ الزفاف'] },
+                { id: 2, name: 'فرح', icon: 'fas fa-glass-cheers', fields: ['اسم العريس', 'اسم العروس', 'قاعة الفرح'] },
+                { id: 3, name: 'صدقة جارية', icon: 'fas fa-hand-holding-heart', fields: ['اسم المتبرع', 'نوع الصدقة', 'تاريخ الصدقة'] },
+                { id: 4, name: 'وفاة', icon: 'fas fa-cross', fields: ['اسم المتوفي', 'تاريخ الوفاة', 'صلة القرابة'] },
+                { id: 5, name: 'ذكري ثانوية', icon: 'fas fa-graduation-cap', fields: ['اسم الخريج', 'اسم المدرسة', 'سنة التخرج'] },
+                { id: 6, name: 'سبوع/مولود جديد', icon: 'fas fa-baby', fields: ['اسم المولود', 'تاريخ الميلاد', 'اسم الأب'] },
+                { id: 7, name: 'أخرى', icon: 'fas fa-ellipsis-h', fields: ['نوع المناسبة', 'تفاصيل إضافية'] }
+            ];
+            
+            // تعريف التصميمات لكل مناسبة (5 تصميمات لكل مناسبة)
+            const designs = {
+                1: [
+                    { id: 101, name: 'تصميم قلوب ذهبية', image: 'https://placehold.co/300x400/e6b325/241f31?text=قلوب+ذهبية' },
+                    { id: 102, name: 'تصميم وردي رومانسي', image: 'https://placehold.co/300x400/F48FB1/FFFFFF?text=رومانسي+وردي' },
+                    { id: 103, name: 'تصميم كلاسيكي أنيق', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=كلاسيكي+أنيق' },
+                    { id: 104, name: 'تصميم فاخر مطرز', image: 'https://placehold.co/300x400/241f31/e6b325?text=فاخر+مطرز' },
+                    { id: 105, name: 'تصميم عصري حديث', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=عصري+حديث' }
+                ],
+                2: [
+                    { id: 201, name: 'تصميم فرح ذهبي', image: 'https://placehold.co/300x400/f5c211/241f31?text=ذهبي+للأفراح' },
+                    { id: 202, name: 'تصميم فرح فضي', image: 'https://placehold.co/300x400/9a9996/241f31?text=فضي+للأفراح' },
+                    { id: 203, name: 'تصميم فرح ملكي', image: 'https://placehold.co/300x400/7B1FA2/FFFFFF?text=ملكي+للأفراح' },
+                    { id: 204, name: 'تصميم فرح تقليدي', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=تقليدي+للأفراح' },
+                    { id: 205, name: 'تصميم فرح عصري', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=عصري+للأفراح' }
+                ],
+                3: [
+                    { id: 301, name: 'تصميم صدقة بسيط', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=بسيط+للصدقة' },
+                    { id: 302, name: 'تصميم صدقة إسلامي', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=إسلامي+للصدقة' },
+                    { id: 303, name: 'تصميم صدقة تقليدي', image: 'https://placehold.co/300x400/241f31/FFFFFF?text=تقليدي+للصدقة' },
+                    { id: 304, name: 'تصميم صدقة مطرز', image: 'https://placehold.co/300x400/e6b325/241f31?text=مطرز+للصدقة' },
+                    { id: 305, name: 'تصميم صدقة عصري', image: 'https://placehold.co/300x400/9a9996/241f31?text=عصري+للصدقة' }
+                ],
+                4: [
+                    { id: 401, name: 'تصميم وفاة كلاسيكي', image: 'https://placehold.co/300x400/241f31/FFFFFF?text=كلاسيكي+للوفاة' },
+                    { id: 402, name: 'تصميم وفاة بسيط', image: 'https://placehold.co/300x400/9a9996/241f31?text=بسيط+للوفاة' },
+                    { id: 403, name: 'تصميم وفاة إسلامي', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=إسلامي+للوفاة' },
+                    { id: 404, name: 'تصميم وفاة تقليدي', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=تقليدي+للوفاة' },
+                    { id: 405, name: 'تصميم وفاة مطرز', image: 'https://placehold.co/300x400/e6b325/241f31?text=مطرز+للوفاة' }
+                ],
+                5: [
+                    { id: 501, name: 'تصميم تخرج أزرق', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=تخرج+أزرق' },
+                    { id: 502, name: 'تصميم تخرج ذهبي', image: 'https://placehold.co/300x400/e6b325/241f31?text=تخرج+ذهبي' },
+                    { id: 503, name: 'تصميم تخرج فضي', image: 'https://placehold.co/300x400/9a9996/241f31?text=تخرج+فضي' },
+                    { id: 504, name: 'تصميم تخرج أخضر', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=تخرج+أخضر' },
+                    { id: 505, name: 'تصميم تخرج مطرز', image: 'https://placehold.co/300x400/241f31/e6b325?text=تخرج+مطرز' }
+                ],
+                6: [
+                    { id: 601, name: 'تصميم سبوع أزرق', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=سبوع+أزرق' },
+                    { id: 602, name: 'تصميم سبوع وردي', image: 'https://placehold.co/300x400/F48FB1/FFFFFF?text=سبوع+وردي' },
+                    { id: 603, name: 'تصميم سبوع أصفر', image: 'https://placehold.co/300x400/f5c211/241f31?text=سبوع+أصفر' },
+                    { id: 604, name: 'تصميم سبوع أخضر', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=سبوع+أخضر' },
+                    { id: 605, name: 'تصميم سبوع مطرز', image: 'https://placehold.co/300x400/241f31/e6b325?text=سبوع+مطرز' }
+                ],
+                7: [
+                    { id: 701, name: 'تصميم متعدد الألوان', image: 'https://placehold.co/300x400/1a5fb4/FFFFFF?text=متعدد+الألوان' },
+                    { id: 702, name: 'تصميم عصري عام', image: 'https://placehold.co/300x400/e6b325/241f31?text=عصري+عام' },
+                    { id: 703, name: 'تصميم كلاسيكي عام', image: 'https://placehold.co/300x400/2ec27e/FFFFFF?text=كلاسيكي+عام' },
+                    { id: 704, name: 'تصميم مطرز عام', image: 'https://placehold.co/300x400/241f31/FFFFFF?text=مطرز+عام' },
+                    { id: 705, name: 'تصميم فاخر عام', image: 'https://placehold.co/300x400/7B1FA2/FFFFFF?text=فاخر+عام' }
+                ]
+            };
+            
+            // تعريف السعر للقطعة
+            const pricePerItem = 15; // ج.م للقطعة الواحدة
+            
+            // حالة النظام
+            let currentStep = 1;
+            let selectedOccasion = null;
+            let selectedDesign = null;
+            let quantity = 12;
+            let orderData = {};
+            let orderCounter = localStorage.getItem('orderCounter') || 1000;
+            
+            // DOM Elements
+            const stepElements = document.querySelectorAll('.step');
+            const stepContentElements = document.querySelectorAll('.step-content');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const occasionOptions = document.getElementById('occasionOptions');
+            const designsContainer = document.getElementById('designsContainer');
+            const dynamicForm = document.getElementById('dynamicForm');
+            const summaryContent = document.getElementById('summaryContent');
+            const successStep = document.getElementById('successStep');
+            const stepNavigation = document.getElementById('stepNavigation');
+            const quantityValue = document.getElementById('quantityValue');
+            const totalPrice = document.getElementById('totalPrice');
+            const increaseQuantity = document.getElementById('increaseQuantity');
+            const decreaseQuantity = document.getElementById('decreaseQuantity');
+            const aboutBtn = document.getElementById('aboutBtn');
+            const aboutModal = document.getElementById('aboutModal');
+            const closeModal = document.getElementById('closeModal');
+            const newOrderBtn = document.getElementById('newOrderBtn');
+            const orderIdElement = document.getElementById('orderId');
+            
+            // تهيئة المناسبات
+            function initOccasions() {
+                occasionOptions.innerHTML = '';
+                occasions.forEach(occasion => {
+                    const option = document.createElement('div');
+                    option.className = 'option-card';
+                    option.dataset.id = occasion.id;
+                    option.innerHTML = `
+                        <div class="option-icon">
+                            <i class="${occasion.icon}"></i>
+                        </div>
+                        <div class="option-title">${occasion.name}</div>
+                    `;
+                    
+                    option.addEventListener('click', () => selectOccasion(occasion.id, option));
+                    occasionOptions.appendChild(option);
+                });
+            }
+            
+            // تهيئة التصميمات للمناسبة المحددة
+            function initDesigns(occasionId) {
+                designsContainer.innerHTML = '';
+                
+                if (!occasionId) return;
+                
+                const occasionDesigns = designs[occasionId] || [];
+                
+                if (occasionDesigns.length === 0) return;
+                
+                // إنشاء شبكة التصميمات
+                const designsGrid = document.createElement('div');
+                designsGrid.className = 'designs-grid';
+                designsGrid.id = 'designOptions';
+                
+                // إضافة التصميمات
+                occasionDesigns.forEach(design => {
+                    const option = document.createElement('div');
+                    option.className = 'design-card';
+                    option.dataset.id = design.id;
+                    option.innerHTML = `
+                        <img src="${design.image}" alt="${design.name}" class="design-image">
+                        <div class="design-name">${design.name}</div>
+                    `;
+                    
+                    option.addEventListener('click', () => selectDesign(design.id, option));
+                    designsGrid.appendChild(option);
+                });
+                
+                designsContainer.appendChild(designsGrid);
+            }
+            
+            // تحديث السعر
+            function updatePrice() {
+                const total = quantity * pricePerItem;
+                totalPrice.textContent = total;
+            }
+            
+            // اختيار المناسبة
+            function selectOccasion(id, element) {
+                // إزالة التحديد من جميع الخيارات
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // تحديد الخيار المحدد
+                element.classList.add('selected');
+                selectedOccasion = occasions.find(occ => occ.id === id);
+                
+                // إعادة تعيين التصميم المختار
+                selectedDesign = null;
+                
+                // إذا كنا في الخطوة 2، قم بتحديث التصميمات
+                if (currentStep === 2) {
+                    initDesigns(id);
+                }
+                
+                // تمكين زر التالي
+                validateStep1();
+            }
+            
+            // اختيار التصميم
+            function selectDesign(id, element) {
+                // إزالة التحديد من جميع الخيارات
+                const designOptions = document.getElementById('designOptions');
+                if (designOptions) {
+                    designOptions.querySelectorAll('.design-card').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                }
+                
+                // تحديد الخيار المحدد
+                element.classList.add('selected');
+                
+                // البحث عن التصميم المناسب
+                if (selectedOccasion) {
+                    const occasionDesigns = designs[selectedOccasion.id] || [];
+                    selectedDesign = occasionDesigns.find(design => design.id === id);
+                }
+                
+                // تمكين زر التالي
+                validateStep2();
+            }
+            
+            // تحقق من صحة الخطوة 1
+            function validateStep1() {
+                const isValid = selectedOccasion !== null;
+                nextBtn.disabled = !isValid;
+                
+                if (!isValid) {
+                    showError('يرجى اختيار المناسبة أولاً');
+                } else {
+                    hideError();
+                }
+                
+                return isValid;
+            }
+            
+            // تحقق من صحة الخطوة 2
+            function validateStep2() {
+                const isValid = selectedDesign !== null;
+                nextBtn.disabled = !isValid;
+                
+                if (!isValid) {
+                    showError('يرجى اختيار التصميم أولاً');
+                } else {
+                    hideError();
+                }
+                
+                return isValid;
+            }
+            
+            // تحقق من صحة الخطوة 3
+            function validateStep3() {
+                // التحقق من الحقول الديناميكية
+                const dynamicFields = document.querySelectorAll('#dynamicForm input, #dynamicForm select');
+                let allFieldsValid = true;
+                
+                dynamicFields.forEach(field => {
+                    if (field.hasAttribute('required') && !field.value.trim()) {
+                        allFieldsValid = false;
+                    }
+                });
+                
+                // التحقق من رقم الواتساب المصري
+                const whatsapp = document.getElementById('whatsapp').value.trim();
+                const whatsappRegex = /^01[0-2,5]{1}[0-9]{8}$/;
+                const isWhatsappValid = whatsappRegex.test(whatsapp);
+                
+                const isValid = allFieldsValid && isWhatsappValid;
+                nextBtn.disabled = !isValid;
+                
+                if (!isValid) {
+                    if (!allFieldsValid) {
+                        showError('يرجى ملء جميع الحقول المطلوبة');
+                    } else if (!isWhatsappValid) {
+                        showError('يرجى إدخال رقم واتساب مصري صحيح (11 رقماً، يبدأ بـ 01)');
+                    }
+                } else {
+                    hideError();
+                }
+                
+                return isValid;
+            }
+            
+            // تحقق من صحة الخطوة 4
+            function validateStep4() {
+                // في الخطوة 4، نحتاج فقط للتأكيد
+                nextBtn.disabled = false;
+                nextBtn.innerHTML = 'تأكيد الطلب <i class="fas fa-check"></i>';
+                nextBtn.className = 'step-btn btn-confirm';
+                return true;
+            }
+            
+            // عرض رسالة الخطأ
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.add('show');
+            }
+            
+            // إخفاء رسالة الخطأ
+            function hideError() {
+                errorMessage.classList.remove('show');
+            }
+            
+            // تحديث الخطوات
+            function updateSteps() {
+                // تحديث حالة الخطوات
+                stepElements.forEach(step => {
+                    const stepNum = parseInt(step.dataset.step);
+                    step.classList.remove('active', 'completed');
+                    
+                    if (stepNum === currentStep) {
+                        step.classList.add('active');
+                    } else if (stepNum < currentStep) {
+                        step.classList.add('completed');
+                    }
+                });
+                
+                // تحديث محتوى الخطوة
+                stepContentElements.forEach(content => {
+                    content.classList.remove('active');
+                    
+                    if (content.id === `step${currentStep}`) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // إخفاء رسالة النجاح إذا لم نكن فيها
+                if (currentStep !== 5) {
+                    successStep.classList.remove('active');
+                    stepNavigation.style.display = 'flex';
+                }
+                
+                // تحديث أزرار التنقل
+                prevBtn.style.display = currentStep === 1 ? 'none' : 'flex';
+                
+                // إعادة تعيين زر التالي
+                nextBtn.innerHTML = currentStep === 4 ? 'تأكيد الطلب <i class="fas fa-check"></i>' : 'التالي <i class="fas fa-arrow-left"></i>';
+                nextBtn.className = currentStep === 4 ? 'step-btn btn-confirm' : 'step-btn btn-next';
+                
+                // تحديث التحقق بناءً على الخطوة الحالية
+                switch(currentStep) {
+                    case 1:
+                        validateStep1();
+                        break;
+                    case 2:
+                        // تحميل التصميمات للمناسبة المختارة
+                        if (selectedOccasion) {
+                            initDesigns(selectedOccasion.id);
+                        }
+                        validateStep2();
+                        break;
+                    case 3:
+                        validateStep3();
+                        break;
+                    case 4:
+                        validateStep4();
+                        break;
+                }
+                
+                // إذا كانت الخطوة 3، قم بتحميل النموذج الديناميكي
+                if (currentStep === 3) {
+                    loadDynamicForm();
+                }
+                
+                // إذا كانت الخطوة 4، قم بتحميل الملخص
+                if (currentStep === 4) {
+                    loadSummary();
+                }
+            }
+            
+            // تحميل النموذج الديناميكي بناءً على المناسبة
+            function loadDynamicForm() {
+                if (!selectedOccasion) return;
+                
+                dynamicForm.innerHTML = '';
+                
+                selectedOccasion.fields.forEach((field, index) => {
+                    const formGroup = document.createElement('div');
+                    formGroup.className = 'form-group';
+                    
+                    const label = document.createElement('label');
+                    label.className = 'required';
+                    label.textContent = field;
+                    label.htmlFor = `field${index}`;
+                    
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.id = `field${index}`;
+                    input.placeholder = `أدخل ${field}`;
+                    input.required = true;
+                    
+                    formGroup.appendChild(label);
+                    formGroup.appendChild(input);
+                    dynamicForm.appendChild(formGroup);
+                });
+                
+                // إضافة مستمعي الأحداث للحقول
+                const inputs = dynamicForm.querySelectorAll('input');
+                inputs.forEach(input => {
+                    input.addEventListener('input', validateStep3);
+                });
+            }
+            
+            // تحميل ملخص الطلب
+            function loadSummary() {
+                if (!selectedOccasion || !selectedDesign) return;
+                
+                // جمع البيانات
+                const occasionFields = {};
+                if (selectedOccasion) {
+                    const inputs = dynamicForm.querySelectorAll('input');
+                    inputs.forEach((input, index) => {
+                        if (index < selectedOccasion.fields.length) {
+                            occasionFields[selectedOccasion.fields[index]] = input.value;
+                        }
+                    });
+                }
+                
+                const customNotes = document.getElementById('customDesignNotes').value;
+                const whatsapp = document.getElementById('whatsapp').value;
+                const notes = document.getElementById('notes').value;
+                
+                // تحديث orderData
+                orderData = {
+                    occasion: selectedOccasion.name,
+                    design: selectedDesign.name,
+                    designId: selectedDesign.id,
+                    quantity: quantity,
+                    price: quantity * pricePerItem,
+                    customNotes: customNotes,
+                    whatsapp: whatsapp,
+                    additionalNotes: notes,
+                    occasionFields: occasionFields,
+                    country: 'مصر',
+                    currency: 'ج.م',
+                    timestamp: new Date().toLocaleString('ar-EG')
+                };
+                
+                // إنشاء الملخص
+                summaryContent.innerHTML = `
+                    <div class="summary-item">
+                        <div class="summary-title">
+                            <i class="fas fa-calendar-alt"></i> المناسبة
+                        </div>
+                        <div class="summary-data">
+                            <div class="summary-field">
+                                <span class="summary-label">نوع المناسبة:</span>
+                                <span>${selectedOccasion.name}</span>
+                            </div>
+                            ${Object.entries(occasionFields).map(([key, value]) => `
+                                <div class="summary-field">
+                                    <span class="summary-label">${key}:</span>
+                                    <span>${value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-title">
+                            <i class="fas fa-palette"></i> التصميم
+                        </div>
+                        <div class="summary-data">
+                            <div class="summary-field">
+                                <span class="summary-label">التصميم المختار:</span>
+                                <span>${selectedDesign.name}</span>
+                            </div>
+                            ${customNotes ? `
+                            <div class="summary-field">
+                                <span class="summary-label">ملاحظات التصميم:</span>
+                                <span>${customNotes}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-title">
+                            <i class="fas fa-box-open"></i> الكمية والسعر
+                        </div>
+                        <div class="summary-data">
+                            <div class="summary-field">
+                                <span class="summary-label">الكمية:</span>
+                                <span>${quantity} قطعة</span>
+                            </div>
+                            <div class="summary-field">
+                                <span class="summary-label">سعر القطعة:</span>
+                                <span>${pricePerItem} ج.م</span>
+                            </div>
+                            <div class="summary-field">
+                                <span class="summary-label">السعر الإجمالي:</span>
+                                <span>${quantity * pricePerItem} ج.م</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-title">
+                            <i class="fas fa-user"></i> معلومات التواصل
+                        </div>
+                        <div class="summary-data">
+                            <div class="summary-field">
+                                <span class="summary-label">رقم الواتساب:</span>
+                                <span>${whatsapp}</span>
+                            </div>
+                            <div class="summary-field">
+                                <span class="summary-label">البلد:</span>
+                                <span>مصر 🇪🇬</span>
+                            </div>
+                            ${notes ? `
+                            <div class="summary-field">
+                                <span class="summary-label">ملاحظات إضافية:</span>
+                                <span>${notes}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // حفظ الطلب محلياً وتوليد رقم الطلب
+            async function submitOrder() {
+                try {
+                    // إظهار مؤشر التحميل
+                    nextBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري حفظ الطلب...';
+                    nextBtn.disabled = true;
+                    
+                    // توليد رقم طلب جديد
+                    orderCounter++;
+                    localStorage.setItem('orderCounter', orderCounter);
+                    const orderNumber = `ORD-${orderCounter}`;
+                    
+                    // تحديث رقم الطلب في واجهة النجاح
+                    document.getElementById('orderId').textContent = orderCounter;
+                    
+                    // حفظ بيانات الطلب في localStorage (اختياري)
+                    const savedOrders = JSON.parse(localStorage.getItem('savedOrders') || '[]');
+                    orderData.orderNumber = orderNumber;
+                    orderData.orderDate = new Date().toISOString();
+                    savedOrders.push(orderData);
+                    localStorage.setItem('savedOrders', JSON.stringify(savedOrders));
+                    
+                    // محاكاة التأخير لإظهار عملية الحفظ
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    
+                    // عرض رسالة النجاح
+                    currentStep = 5;
+                    successStep.classList.add('active');
+                    stepNavigation.style.display = 'none';
+                    
+                    console.log('تم حفظ الطلب بنجاح:', orderData);
+                    console.log('رقم الطلب:', orderNumber);
+                    console.log('إجمالي الطلبات المحفوظة:', savedOrders.length);
+                    
+                } catch (error) {
+                    console.error('خطأ في حفظ الطلب:', error);
+                    showError('حدث خطأ في حفظ الطلب. يرجى المحاولة مرة أخرى.');
+                    nextBtn.innerHTML = 'تأكيد الطلب <i class="fas fa-check"></i>';
+                    nextBtn.disabled = false;
+                }
+            }
+            
+            // الانتقال إلى الخطوة التالية
+            function goToNextStep() {
+                // التحقق من صحة البيانات في الخطوة الحالية
+                let isValid = false;
+                
+                switch(currentStep) {
+                    case 1:
+                        isValid = validateStep1();
+                        break;
+                    case 2:
+                        isValid = validateStep2();
+                        break;
+                    case 3:
+                        isValid = validateStep3();
+                        break;
+                    case 4:
+                        isValid = true;
+                        submitOrder();
+                        return;
+                }
+                
+                if (isValid) {
+                    currentStep++;
+                    updateSteps();
+                }
+            }
+            
+            // الانتقال إلى الخطوة السابقة
+            function goToPrevStep() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateSteps();
+                }
+            }
+            
+            // إعادة تعيين الطلب
+            function resetOrder() {
+                currentStep = 1;
+                selectedOccasion = null;
+                selectedDesign = null;
+                quantity = 12;
+                orderData = {};
+                
+                // إعادة تعيين النموذج
+                document.querySelectorAll('.option-card, .design-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                document.getElementById('customDesignNotes').value = '';
+                document.getElementById('whatsapp').value = '';
+                document.getElementById('notes').value = '';
+                quantityValue.value = '12';
+                
+                updatePrice();
+                updateSteps();
+                initOccasions();
+            }
+            
+            // زيادة الكمية
+            increaseQuantity.addEventListener('click', () => {
+                quantity += 12;
+                quantityValue.value = quantity;
+                updatePrice();
+            });
+            
+            // تقليل الكمية
+            decreaseQuantity.addEventListener('click', () => {
+                if (quantity > 12) {
+                    quantity -= 12;
+                    quantityValue.value = quantity;
+                    updatePrice();
+                }
+            });
+            
+            // أحداث الأزرار
+            nextBtn.addEventListener('click', goToNextStep);
+            prevBtn.addEventListener('click', goToPrevStep);
+            newOrderBtn.addEventListener('click', resetOrder);
+            aboutBtn.addEventListener('click', () => aboutModal.classList.add('active'));
+            closeModal.addEventListener('click', () => aboutModal.classList.remove('active'));
+            
+            // إغلاق المودال بالنقر خارجها
+            aboutModal.addEventListener('click', (e) => {
+                if (e.target === aboutModal) {
+                    aboutModal.classList.remove('active');
+                }
+            });
+            
+            // مستمعي الأحداث للتحقق أثناء الكتابة
+            document.getElementById('whatsapp').addEventListener('input', validateStep3);
+            
+            // تهيئة النظام
+            initOccasions();
+            updatePrice();
+            updateSteps();
+        });
+    </script>
+</body>
+</html>
